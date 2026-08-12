@@ -209,7 +209,7 @@ See [`docs/inference.md`](docs/inference.md) for complete usage including video 
 
 ### EfficientNet-B4
 EfficientNet-B4 uses a **compound scaling coefficient** that simultaneously scales network depth, width, and resolution. Fine-tuned with a custom binary classification head for binary deepfake/real classification.
-- **Input**: $224 \times 224$ RGB
+- **Input**: $380 \times 380$ RGB
 - **Parameters**: ~19.3M
 - **Strength**: Captures high-frequency spatial texture anomalies and skin compression artifacts.
 
