@@ -1,0 +1,51 @@
+{% if region_scores %}
+<hr class="section-divider">
+<div class="annexure-label">Annexure A</div>
+
+<section class="card">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h2 class="card-title">Grad-CAM Facial Region Statistics</h2>
+            <p class="card-description">
+                Quantitative measurements computed for each semantic facial region using MediaPipe Face Mesh.
+            </p>
+        </div>
+        <button type="button" class="expand-btn" data-target="annexureADetails" aria-expanded="false" style="padding: 0.5rem 1rem; border-radius: 4px; border: 1px solid var(--surface-border); background: var(--surface-hover); color: var(--text-primary); cursor: pointer;">
+            <span class="btn-text">View Details</span>
+        </button>
+    </div>
+
+    <div id="annexureADetails" class="region-grid expandable-content" style="display: none; margin-top: 1.5rem;">
+        {% for region_name, result in region_scores.items() %}
+            {% set attention = result.attention_level|default('Low') %}
+            {% set attention_class = attention|lower|replace(' ', '-') %}
+            {% set is_top = loop.index0 == 0 %}
+            
+            <div class="region-item {% if is_top %}region-top{% endif %}">
+                <div class="region-header">
+                    <div class="region-name">{{ region_name|replace("_", " ")|title }}</div>
+                    <span class="attention-badge attention-{{ attention_class }}">{{ attention }}</span>
+                </div>
+                
+                <div class="region-bar-track">
+                    <div class="region-bar-fill fill-{{ attention_class }}" data-confidence="{{ result.percentage|default(0) }}" style="width: 0%"></div>
+                </div>
+                
+                <div class="region-stats">
+                    <span>Contribution: <span class="region-stat-value">{{ "%.2f"|format(result.percentage|default(0)|float) }}%</span></span>
+                    <span>Score: <span class="region-stat-value">{{ "%.3f"|format(result.score|default(0)|float) }}</span></span>
+                </div>
+                
+                <div class="region-stats mt-sm">
+                    <span>Mean: <span class="region-stat-value">{{ "%.3f"|format(result.mean|default(0)|float) }}</span></span>
+                    <span>Max: <span class="region-stat-value">{{ "%.3f"|format(result.max|default(0)|float) }}</span></span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+#annexureADetails.expanded { display: grid !important; }
+</style>
+{% endif %}

@@ -1,0 +1,376 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Hero Banner -->
+    <div class="page-header-banner">
+        <div class="page-header-content">
+            <div class="page-logo-container">
+                <img src="{{ url_for('static', filename='images/indian_deepfake_logo.png') }}" alt="Indian Deepfake Detection System logo" class="page-logo">
+            </div>
+            <div class="page-header-text">
+                <h1 class="page-title">Technical Methodology</h1>
+                <p class="page-subtitle">Architecture, Workflow Pipelines & Explainable AI Framework</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section A: Overall System Workflow -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Workflow 01</span>
+            <h2>Overall System Workflow</h2>
+        </div>
+        <p class="section-lead">
+            The Indian Deepfake Detection System follows an end-to-end authentication pipeline designed for security, accuracy, and user-isolated reproducibility.
+        </p>
+
+        <!-- HTML/CSS Workflow Diagram -->
+        <div class="workflow-diagram">
+            <div class="workflow-node">
+                <div class="node-icon">🔐</div>
+                <div class="node-title">User Authentication</div>
+                <div class="node-desc">Secure session initialization</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">📤</div>
+                <div class="node-title">Media Upload</div>
+                <div class="node-desc">Image or video ingestion</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">⚙️</div>
+                <div class="node-title">Preprocessing</div>
+                <div class="node-desc">Face mesh alignment & normalization</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">🧠</div>
+                <div class="node-title">Model Inference</div>
+                <div class="node-desc">EfficientNet-B4 or Xception evaluation</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">🔍</div>
+                <div class="node-title">Explainability</div>
+                <div class="node-desc">Grad-CAM & regional breakdown</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">📄</div>
+                <div class="node-title">PDF Report</div>
+                <div class="node-desc">Court-ready audit export</div>
+            </div>
+        </div>
+
+        <div class="step-explanations grid-2-col mt-lg">
+            <div class="step-card">
+                <h4>1. Ingestion & Security</h4>
+                <p>Media files are uploaded to an isolated user workspace assigned a unique cryptographic UUID, preventing cross-user file collisions.</p>
+            </div>
+            <div class="step-card">
+                <h4>2. Landmark Detection</h4>
+                <p>MediaPipe Face Mesh locates 468 facial points, stabilizing and centering the target face for uniform scale and aspect ratio.</p>
+            </div>
+            <div class="step-card">
+                <h4>3. Neural Evaluation</h4>
+                <p>Images are evaluated via fine-tuned EfficientNet-B4; videos are decomposed into frames and evaluated via fine-tuned Xception.</p>
+            </div>
+            <div class="step-card">
+                <h4>4. Forensic Synthesis</h4>
+                <p>Model confidence scores and Grad-CAM activation heatmaps are compiled into an interactive result card and downloadable PDF report.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section B: Image Analysis Workflow -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Workflow 02</span>
+            <h2>Image Analysis Workflow (EfficientNet-B4)</h2>
+        </div>
+        <p class="section-lead">
+            Why EfficientNet-B4 for Still Images? Still image authentication requires preserving fine-grained spatial textures, localized blending boundaries, and sensor noise patterns. EfficientNet-B4 operates at a high <strong>380 × 380 pixel resolution</strong>, ensuring that micro-artifacts are never downsampled away.
+        </p>
+
+        <div class="workflow-diagram">
+            <div class="workflow-node">
+                <div class="node-icon">🖼️</div>
+                <div class="node-title">Uploaded Image</div>
+                <div class="node-desc">High-resolution input</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">✂️</div>
+                <div class="node-title">Face Cropping</div>
+                <div class="node-desc">MediaPipe bounding box</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">📐</div>
+                <div class="node-title">380×380 Scaling</div>
+                <div class="node-desc">Texture-preserving resize</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">🏛️</div>
+                <div class="node-title">EfficientNet-B4</div>
+                <div class="node-desc">Compound scaled CNN</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">🎯</div>
+                <div class="node-title">Real/Fake + Grad-CAM</div>
+                <div class="node-desc">Activation overlay</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section C: Video Analysis Workflow -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Workflow 03</span>
+            <h2>Video Analysis Workflow (Xception)</h2>
+        </div>
+        <p class="section-lead">
+            Why Xception for Digital Video? Video manipulation analysis requires examining sequential frames at high speed. Xception operates at <strong>299 × 299 pixel resolution</strong> and utilizes depthwise separable convolutions, which drastically reduce computational overhead while learning rich channel and spatial boundary representations across video sequences.
+        </p>
+
+        <div class="workflow-diagram">
+            <div class="workflow-node">
+                <div class="node-icon">🎞️</div>
+                <div class="node-title">Uploaded Video</div>
+                <div class="node-desc">MP4, AVI, MOV, MKV</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">⏱️</div>
+                <div class="node-title">Frame Extraction</div>
+                <div class="node-desc">Uniform frame sampling</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">👤</div>
+                <div class="node-title">299×299 Cropping</div>
+                <div class="node-desc">Face sequence alignment</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">⚡</div>
+                <div class="node-title">Xception Inference</div>
+                <div class="node-desc">Per-frame evaluation</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">📊</div>
+                <div class="node-title">Video Aggregation</div>
+                <div class="node-desc">Consistency & verdict</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section D: EfficientNet-B4 Architecture Diagram -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Architecture 01</span>
+            <h2>EfficientNet-B4 Architecture</h2>
+        </div>
+        <p class="section-lead">
+            EfficientNet-B4 achieves superior accuracy-to-compute efficiency through compound scaling of network depth, width, and resolution.
+        </p>
+
+        <div class="architecture-diagram">
+            <div class="arch-block arch-input">
+                <div class="arch-title">Input Tensor</div>
+                <div class="arch-sub">380 × 380 × 3 RGB</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-core">
+                <div class="arch-title">MBConv Blocks</div>
+                <div class="arch-sub">Mobile Inverted Bottlenecks</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-core">
+                <div class="arch-title">Squeeze & Excitation</div>
+                <div class="arch-sub">Channel attention weighting</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-pool">
+                <div class="arch-title">Global Avg Pooling</div>
+                <div class="arch-sub">Spatial dimension reduction</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-out">
+                <div class="arch-title">Dropout + Linear</div>
+                <div class="arch-sub">Binary Classification (Real/Fake)</div>
+            </div>
+        </div>
+
+        <div class="arch-details-grid mt-lg">
+            <div class="arch-detail">
+                <h4>MBConv Blocks</h4>
+                <p>Mobile inverted bottleneck convolutions use depthwise separable filters with inverted residuals, expanding feature dimensions before filtering for maximum expressive power.</p>
+            </div>
+            <div class="arch-detail">
+                <h4>Squeeze-and-Excitation (SE)</h4>
+                <p>SE modules dynamically weight channel importance, enhancing sensitivity to manipulation artifacts like blurriness, chromatic aberration, or inconsistent noise patterns.</p>
+            </div>
+            <div class="arch-detail">
+                <h4>Global Average Pooling</h4>
+                <p>Aggregates 2D feature maps into a concise 1D feature vector while remaining invariant to small spatial translations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section E: Xception Architecture Diagram -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Architecture 02</span>
+            <h2>Xception Architecture ("Extreme Inception")</h2>
+        </div>
+        <p class="section-lead">
+            Xception hypothesizes that cross-channel correlations and spatial correlations in feature maps can be entirely decoupled.
+        </p>
+
+        <div class="architecture-diagram">
+            <div class="arch-block arch-input">
+                <div class="arch-title">Input Frame</div>
+                <div class="arch-sub">299 × 299 × 3 RGB</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-core">
+                <div class="arch-title">Entry Flow</div>
+                <div class="arch-sub">Feature downsampling & residuals</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-core">
+                <div class="arch-title">Middle Flow</div>
+                <div class="arch-sub">Repeated depthwise separable blocks</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-core">
+                <div class="arch-title">Exit Flow</div>
+                <div class="arch-sub">High-level semantic extraction</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="arch-block arch-out">
+                <div class="arch-title">GAP + Classifier</div>
+                <div class="arch-sub">Frame Verdict (Real/Fake)</div>
+            </div>
+        </div>
+
+        <div class="arch-details-grid mt-lg">
+            <div class="arch-detail">
+                <h4>Depthwise Separable Convolution</h4>
+                <p>Performs a spatial convolution independently over each input channel followed by a 1×1 pointwise convolution. This separation allows faster execution and sharper boundary discrimination.</p>
+            </div>
+            <div class="arch-detail">
+                <h4>Residual Skip Connections</h4>
+                <p>Skip connections bridge entry, middle, and exit flows, preventing vanishing gradients and allowing raw edge information to persist into deeper decision layers.</p>
+            </div>
+            <div class="arch-detail">
+                <h4>3-Stage Processing Flow</h4>
+                <p>Entry flow captures low-level edges; Middle flow refines facial features over 8 repetitions; Exit flow aggregates final semantic clues for manipulation detection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section F: Grad-CAM & MediaPipe Workflow -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Explainability 01</span>
+            <h2>Grad-CAM and MediaPipe Facial Alignment</h2>
+        </div>
+        <p class="section-lead">
+            Our explainability engine bridges mathematical gradients with human-interpretable visual evidence.
+        </p>
+
+        <div class="workflow-diagram">
+            <div class="workflow-node">
+                <div class="node-icon">🎯</div>
+                <div class="node-title">Last Conv Layer</div>
+                <div class="node-desc">Feature map extraction</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">📈</div>
+                <div class="node-title">Gradient Backprop</div>
+                <div class="node-desc">Class score differentiation</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">🎨</div>
+                <div class="node-title">Heatmap Overlay</div>
+                <div class="node-desc">Normalized thermal map</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">📐</div>
+                <div class="node-title">MediaPipe Mesh</div>
+                <div class="node-desc">468 landmark mapping</div>
+            </div>
+            <div class="workflow-arrow">➜</div>
+            <div class="workflow-node">
+                <div class="node-icon">👁️</div>
+                <div class="node-title">Regional Attribution</div>
+                <div class="node-desc">Eyes, nose, mouth & boundary</div>
+            </div>
+        </div>
+
+        <div class="alert-box alert-info mt-lg">
+            <strong>Critical Interpretation Note:</strong> A Grad-CAM attention heatmap highlights the pixels that most influenced the model's prediction. High attention on an anatomical region does <em>not</em> automatically prove manipulation; rather, it indicates where the model found decisive forensic features (whether genuine natural skin texture or synthetic blending boundaries).
+        </div>
+    </section>
+
+    <!-- Section G: Model Comparison -->
+    <section class="methodology-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Comparison 01</span>
+            <h2>Comparative Architecture Analysis</h2>
+        </div>
+        <p class="section-lead">
+            Why use two specialized models instead of a single monolithic model? Specialized models outperform generic architectures by optimizing for the unique physical constraints of images versus videos.
+        </p>
+
+        <div class="table-responsive">
+            <table class="methodology-table">
+                <thead>
+                    <tr>
+                        <th>Specification / Feature</th>
+                        <th>EfficientNet-B4 (Image Engine)</th>
+                        <th>Xception (Video Engine)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Input Resolution</strong></td>
+                        <td>380 × 380 pixels (High spatial fidelity)</td>
+                        <td>299 × 299 pixels (Optimal speed/accuracy)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Core Convolution Mechanism</strong></td>
+                        <td>Mobile Inverted Bottleneck (MBConv) + SE</td>
+                        <td>Depthwise Separable Convolutions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Primary Input Format</strong></td>
+                        <td>Static JPEG, PNG, WEBP, BMP</td>
+                        <td>Extracted Video Frames (MP4, AVI, MOV, MKV)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Explainability Output</strong></td>
+                        <td>Grad-CAM Overlay + 5-Region Breakdown</td>
+                        <td>Frame-Level Consistency + Agreement Analysis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Architectural Strength</strong></td>
+                        <td>Preserves subtle high-frequency spatial textures and compression artifacts</td>
+                        <td>Rapid multi-frame evaluation with decoupled spatial/channel filtering</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

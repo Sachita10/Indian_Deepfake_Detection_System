@@ -1,0 +1,53 @@
+{% if image_path or uploaded_file_url or gradcam_path %}
+<section class="card">
+    <div class="card-header">
+        <h2 class="card-title">Visual Analysis</h2>
+        <p class="card-description">
+            The Grad-CAM heatmap illustrates the spatial regions that influenced the model's prediction. 
+            Warmer regions indicate stronger attention.
+        </p>
+    </div>
+
+    <div class="visual-grid">
+        {% set media_path = uploaded_file_url|default(image_path, true) %}
+        
+        {% if media_path %}
+        <div class="visual-panel">
+            <div class="visual-panel-label">Source Media</div>
+            <div class="visual-panel-body">
+                {% if is_video or resolved_input_type|string|lower == 'video' %}
+                    <video controls src="{{ media_path }}">
+                        Your browser does not support video playback.
+                    </video>
+                {% else %}
+                    <img src="{{ media_path }}" alt="Uploaded source media">
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if gradcam_path %}
+        <div class="visual-panel">
+            <div class="visual-panel-label">Grad-CAM Heatmap</div>
+            <div class="visual-panel-body">
+                <img src="{{ gradcam_path }}" alt="Grad-CAM heatmap representation">
+            </div>
+            <div class="heatmap-legend">
+                <div class="legend-item">
+                    <div class="legend-swatch swatch-hot"></div>
+                    High Attention
+                </div>
+                <div class="legend-item">
+                    <div class="legend-swatch swatch-cold"></div>
+                    Low Attention
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="visual-disclaimer">
+        <strong>How to interpret:</strong> Red and yellow areas indicate regions that contributed strongly to the model's final prediction. This shows where the AI "looked" while making its decision, serving as a forensic indicator but not an independent proof of manipulation.
+    </div>
+</section>
+{% endif %}

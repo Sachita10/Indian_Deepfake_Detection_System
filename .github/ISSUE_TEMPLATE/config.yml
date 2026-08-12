@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/Sachita10/Indian_Deepkfake_Detection_System/discussions
+    about: Ask questions and discuss with the community.
+  - name: Documentation Wiki
+    url: https://github.com/Sachita10/Indian_Deepkfake_Detection_System/tree/main/docs
+    about: Read full installation, architecture, and inference guides.

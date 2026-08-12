@@ -1,0 +1,29 @@
+<header class="site-header">
+    <div class="header-inner">
+        <a href="{{ url_for('home') }}" class="header-brand">
+            <div class="brand-logo-container">
+                <img src="{{ url_for('static', filename='images/indian_deepfake_logo.png') }}" alt="Indian Deepfake Detection System logo" class="navbar-logo">
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">Indian Deepfake Detection System</span>
+                <span class="brand-subtitle">AI-Powered Media Authenticity Verification</span>
+            </div>
+        </a>
+        <nav class="header-nav" id="headerNav">
+            <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+            <a href="{{ url_for('methodology') }}" class="{% if request.endpoint == 'methodology' %}active{% endif %}">Methodology</a>
+            <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('logout') }}" class="nav-btn-logout">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="{% if request.endpoint == 'login' %}active{% endif %}">Login</a>
+                <a href="{{ url_for('register') }}" class="{% if request.endpoint == 'register' %}active{% endif %} nav-btn-register">Register</a>
+            {% endif %}
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('headerNav').classList.toggle('nav-open')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+</header>

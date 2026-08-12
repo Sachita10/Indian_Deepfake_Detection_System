@@ -1,0 +1,88 @@
+{% if is_video %}
+<hr class="section-divider">
+<div class="annexure-label">Annexure B</div>
+
+<section class="card">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h2 class="card-title">Video Frame Analysis</h2>
+            <p class="card-description">
+                Detailed frame-level aggregation for the uploaded video sequence.
+            </p>
+        </div>
+        <button type="button" class="expand-btn" data-target="annexureBDetails" aria-expanded="false" style="padding: 0.5rem 1rem; border-radius: 4px; border: 1px solid var(--surface-border); background: var(--surface-hover); color: var(--text-primary); cursor: pointer;">
+            <span class="btn-text">View Details</span>
+        </button>
+    </div>
+
+    <div id="annexureBDetails" class="expandable-content" style="display: none; margin-top: 1.5rem;">
+        <div class="frame-summary-grid">
+            <div class="frame-metric">
+                <div class="frame-metric-value text-fake">{{ fake_frames|default(0) }}</div>
+                <div class="frame-metric-label">Fake Frames</div>
+            </div>
+            <div class="frame-metric">
+                <div class="frame-metric-value text-real">{{ real_frames|default(0) }}</div>
+                <div class="frame-metric-label">Real Frames</div>
+            </div>
+            <div class="frame-metric">
+                {% set total_vid_frames = (fake_frames|default(0)|int) + (real_frames|default(0)|int) %}
+                <div class="frame-metric-value">{{ total_vid_frames }}</div>
+                <div class="frame-metric-label">Total Analysed</div>
+            </div>
+            <div class="frame-metric">
+                <div class="frame-metric-value text-accent">
+                    {% if total_vid_frames > 0 %}
+                        {{ "%.1f"|format((fake_frames|default(0)|float / total_vid_frames) * 100) }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+                </div>
+                <div class="frame-metric-label">Fake Ratio</div>
+            </div>
+        </div>
+
+        {% if frame_details %}
+        <div class="table-wrapper mt-md">
+            <table class="frame-table">
+                <thead>
+                    <tr>
+                        <th>Frame #</th>
+                        <th>Time (s)</th>
+                        <th>Thumbnail</th>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for frame in frame_details %}
+                        <tr class="{% if frame.prediction|string|upper == 'FAKE' %}suspicious{% endif %}">
+                            <td>{{ frame.analysed_frame_number }}</td>
+                            <td>{{ "%.2f"|format(frame.timestamp_seconds|default(0)|float) }}</td>
+                            <td>
+                                {% if frame.frame_path %}
+                                <img src="{{ frame.frame_path }}" class="frame-thumb" alt="Frame {{ frame.analysed_frame_number }}">
+                                {% else %}
+                                -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% set fpred = frame.prediction|default('UNKNOWN')|string|upper %}
+                                <span class="pill pill-{{ fpred|lower }}">{{ fpred }}</span>
+                            </td>
+                            <td class="fw-600">
+                                {{ "%.2f"|format(frame.confidence|default(0)|float) }}%
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+#annexureBDetails.expanded { display: block !important; }
+</style>
+{% endif %}

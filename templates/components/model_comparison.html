@@ -1,0 +1,81 @@
+{% if prediction_upper %}
+<section class="card comparison-card">
+    <div class="card-header">
+        <h2 class="card-title">Comparative Model Analysis</h2>
+        <p class="card-description">
+            Comparing the baseline FaceForensics++ model with the selected trained model for the <strong>{{ architecture_display_name|default('selected') }}</strong> architecture.
+        </p>
+    </div>
+
+    {% if base_is_same_as_selected %}
+    <div class="alert alert-info mb-md" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-md); font-size: 0.88rem; color: #93c5fd; display: flex; align-items: center; gap: 0.5rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span>The selected model is the base FaceForensics++ model; therefore, both comparison results are identical.</span>
+    </div>
+    {% endif %}
+
+    <div class="comparison-cards">
+        <!-- Base Model -->
+        <div class="model-card">
+            <div class="model-badge badge-baseline">Baseline Base Model</div>
+            <div class="model-name">{{ base_model_name|default(resolved_base_model_name) }}</div>
+            
+            <div class="model-metrics">
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Prediction</span>
+                    {% set base_pred_up = base_prediction|default('Unavailable')|string|upper %}
+                    {% if base_pred_up in ['REAL', 'FAKE'] %}
+                        <span class="pill pill-{{ base_pred_up|lower }}">{{ base_pred_up }}</span>
+                    {% else %}
+                        <span class="pill pill-unavailable">Unavailable</span>
+                    {% endif %}
+                </div>
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Confidence</span>
+                    <span class="model-metric-value">
+                        {% if base_confidence is defined %}
+                            {{ "%.2f"|format(base_confidence|default(0)|float) }}%
+                        {% else %}
+                            -
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Training Sequence</span>
+                    <span class="model-metric-value">{{ base_dataset|default('FaceForensics++') }}</span>
+                </div>
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Explainability</span>
+                    <span class="model-metric-value">{{ base_explainability|default('Standard prediction') }}</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Selected Model -->
+        <div class="model-card primary">
+            <div class="model-badge badge-primary">Selected Model</div>
+            <div class="model-name">{{ proposed_model_name|default(resolved_proposed_model_name) }}</div>
+            
+            <div class="model-metrics">
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Prediction</span>
+                    <span class="pill pill-{{ prediction_upper|lower }}">{{ prediction_upper }}</span>
+                </div>
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Confidence</span>
+                    <span class="model-metric-value">{{ "%.2f"|format(confidence|default(0)|float) }}%</span>
+                </div>
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Training Sequence</span>
+                    <span class="model-metric-value">{{ trained_dataset|default('Indian Dataset + HAV Dataset') }}</span>
+                </div>
+                <div class="model-metric-row">
+                    <span class="model-metric-label">Explainability</span>
+                    <span class="model-metric-value">{{ explainability_method|default('Grad-CAM + Forensic Report') }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}

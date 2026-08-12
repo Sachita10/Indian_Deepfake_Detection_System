@@ -1,0 +1,80 @@
+<section class="upload-section" id="uploadAreaContainer">
+    {% if error %}
+    <div class="alert alert-error">
+        <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <div><strong>Analysis Error:</strong> {{ error }}</div>
+    </div>
+    {% endif %}
+
+    <form id="predictionForm" action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="existing_media_path" id="existingMediaPath" value="{{ existing_media_path|default('') }}">
+        <input type="hidden" name="existing_filename" id="existingFilename" value="{{ existing_filename|default(image_name|default('')) }}">
+
+        <div class="upload-zone" id="uploadArea">
+            <div class="upload-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            </div>
+            <div class="upload-title">Drag & Drop Media</div>
+            <div class="upload-hint">or click to browse from your computer</div>
+            
+            <div class="upload-formats">
+                <span class="format-tag">Image: JPG, PNG, WEBP</span>
+                <span class="format-tag">Video: MP4, MOV, AVI</span>
+            </div>
+            
+            <input type="file" name="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.bmp,.mp4,.mov,.avi,.mkv">
+        </div>
+
+        <div class="file-preview" id="filePreview">
+            <div class="file-preview-header">
+                <div class="file-preview-info">
+                    <div class="file-preview-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    </div>
+                    <div>
+                        <div class="file-preview-name" id="previewName">filename.jpg</div>
+                        <div class="file-preview-size" id="previewSize">0.00 MB</div>
+                    </div>
+                </div>
+                <button type="button" class="file-preview-remove" id="removeFileBtn">Remove</button>
+            </div>
+            <div class="file-preview-media" id="previewMedia">
+                <!-- Media injected via JS -->
+            </div>
+        </div>
+
+        <div class="model-selection-card">
+            <div class="model-selection-grid">
+                <div class="form-group model-select-group">
+                    <label for="architectureSelect" class="model-select-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                        Select Architecture
+                    </label>
+                    <select name="architecture" id="architectureSelect" class="model-select-input">
+                        <option value="efficientnet_b4" {% if architecture == 'efficientnet_b4' or not architecture %}selected{% endif %}>EfficientNet-B4</option>
+                        <option value="xception" {% if architecture == 'xception' %}selected{% endif %}>Xception</option>
+                    </select>
+                </div>
+
+                <div class="form-group model-select-group">
+                    <label for="modelSelect" class="model-select-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                        Select Trained Model
+                    </label>
+                    <select name="selected_model" id="modelSelect" class="model-select-input">
+                        <option value="base" {% if selected_model == 'base' %}selected{% endif %}>Base Model (FaceForensics++)</option>
+                        <option value="model1" {% if selected_model == 'model1' or not selected_model %}selected{% endif %}>Model 1 (FaceForensics++ → Uncompressed Images → Compression Images → HAV Fine-tuning)</option>
+                        <option value="model2" {% if selected_model == 'model2' %}selected{% endif %}>Model 2 (FaceForensics++ → Custom Uncompressed → HAV → Compression Images)</option>
+                        <option value="model3" {% if selected_model == 'model3' %}selected{% endif %}>Model 3 (FaceForensics++ → Custom Uncompressed → Custom Video Frames → HAV → Compression Images)</option>
+                        <option value="model4" {% if selected_model == 'model4' %}selected{% endif %}>Model 4 (FaceForensics++ → Custom Video Frames → HAV)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitButton">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Analyse Media
+        </button>
+    </form>
+</section>

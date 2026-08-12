@@ -1,0 +1,210 @@
+[
+    {
+        "model_name": "Xception Model 1",
+        "architecture": "xception",
+        "checkpoint": "best_xception_balanced.pth",
+        "training_sequence": "FaceForensics++ \u2192 Uncompressed Images \u2192 Compression Images \u2192 HAV Fine-tuning",
+        "accuracy": 0.55,
+        "macro_precision": 0.5753465943339361,
+        "macro_recall": 0.55,
+        "macro_f1": 0.508679986898133,
+        "fake_precision": 0.6190476190476191,
+        "fake_recall": 0.26,
+        "fake_f1": 0.36619718309859156,
+        "real_precision": 0.5316455696202531,
+        "real_recall": 0.84,
+        "real_f1": 0.6511627906976745,
+        "confusion_matrix": [
+            [
+                13,
+                37
+            ],
+            [
+                8,
+                42
+            ]
+        ]
+    },
+    {
+        "model_name": "Xception Model 2",
+        "architecture": "xception",
+        "checkpoint": "FINAL_MODEL1_xception_BEST.pth",
+        "training_sequence": "FaceForensics++ \u2192 Custom Uncompressed \u2192 HAV \u2192 Compression Images",
+        "accuracy": 0.7,
+        "macro_precision": 0.7598752598752598,
+        "macro_recall": 0.7,
+        "macro_f1": 0.6816638370118846,
+        "fake_precision": 0.8846153846153846,
+        "fake_recall": 0.46,
+        "fake_f1": 0.6052631578947368,
+        "real_precision": 0.6351351351351351,
+        "real_recall": 0.94,
+        "real_f1": 0.7580645161290323,
+        "confusion_matrix": [
+            [
+                23,
+                27
+            ],
+            [
+                3,
+                47
+            ]
+        ]
+    },
+    {
+        "model_name": "Xception Model 3",
+        "architecture": "xception",
+        "checkpoint": "FINAL_MODEL2_xception_BEST.pth",
+        "training_sequence": "FaceForensics++ \u2192 Custom Uncompressed \u2192 Custom Video Frames \u2192 HAV \u2192 Compression Images",
+        "accuracy": 0.68,
+        "macro_precision": 0.7622377622377623,
+        "macro_recall": 0.6799999999999999,
+        "macro_f1": 0.6527777777777778,
+        "fake_precision": 0.9090909090909091,
+        "fake_recall": 0.4,
+        "fake_f1": 0.5555555555555556,
+        "real_precision": 0.6153846153846154,
+        "real_recall": 0.96,
+        "real_f1": 0.75,
+        "confusion_matrix": [
+            [
+                20,
+                30
+            ],
+            [
+                2,
+                48
+            ]
+        ]
+    },
+    {
+        "model_name": "Xception Model 4",
+        "architecture": "xception",
+        "checkpoint": "FINAL_MODEL3_xception_BEST.pth",
+        "training_sequence": "FaceForensics++ \u2192 Custom Video Frames \u2192 HAV",
+        "accuracy": 0.53,
+        "macro_precision": 0.532967032967033,
+        "macro_recall": 0.53,
+        "macro_f1": 0.5191815856777494,
+        "fake_precision": 0.5428571428571428,
+        "fake_recall": 0.38,
+        "fake_f1": 0.4470588235294118,
+        "real_precision": 0.5230769230769231,
+        "real_recall": 0.68,
+        "real_f1": 0.591304347826087,
+        "confusion_matrix": [
+            [
+                19,
+                31
+            ],
+            [
+                16,
+                34
+            ]
+        ]
+    },
+    {
+        "model_name": "EfficientNet-B4 Model 1",
+        "architecture": "efficientnet_b4",
+        "checkpoint": "best_efficientnetb4_balanced.pth",
+        "training_sequence": "FaceForensics++ \u2192 Uncompressed Images \u2192 Compression Images \u2192 HAV Fine-tuning",
+        "accuracy": 0.56,
+        "macro_precision": 0.5651041666666667,
+        "macro_recall": 0.5599999999999999,
+        "macro_f1": 0.5512035903712771,
+        "fake_precision": 0.5833333333333334,
+        "fake_recall": 0.42,
+        "fake_f1": 0.4883720930232558,
+        "real_precision": 0.546875,
+        "real_recall": 0.7,
+        "real_f1": 0.6140350877192983,
+        "confusion_matrix": [
+            [
+                21,
+                29
+            ],
+            [
+                15,
+                35
+            ]
+        ]
+    },
+    {
+        "model_name": "EfficientNet-B4 Model 2",
+        "architecture": "efficientnet_b4",
+        "checkpoint": "FINAL_MODEL1_efficientnet_b4_BEST.pth",
+        "training_sequence": "FaceForensics++ \u2192 Custom Uncompressed \u2192 HAV \u2192 Compression Images",
+        "accuracy": 0.62,
+        "macro_precision": 0.6644736842105263,
+        "macro_recall": 0.62,
+        "macro_f1": 0.5924495924495925,
+        "fake_precision": 0.75,
+        "fake_recall": 0.36,
+        "fake_f1": 0.4864864864864865,
+        "real_precision": 0.5789473684210527,
+        "real_recall": 0.88,
+        "real_f1": 0.6984126984126984,
+        "confusion_matrix": [
+            [
+                18,
+                32
+            ],
+            [
+                6,
+                44
+            ]
+        ]
+    },
+    {
+        "model_name": "EfficientNet-B4 Model 3",
+        "architecture": "efficientnet_b4",
+        "checkpoint": "FINAL_MODEL2_efficientnet_b4_BEST.pth",
+        "training_sequence": "FaceForensics++ \u2192 Custom Uncompressed \u2192 Custom Video Frames \u2192 HAV \u2192 Compression Images",
+        "accuracy": 0.58,
+        "macro_precision": 0.6355013550135502,
+        "macro_recall": 0.5800000000000001,
+        "macro_f1": 0.5320855614973261,
+        "fake_precision": 0.7222222222222222,
+        "fake_recall": 0.26,
+        "fake_f1": 0.38235294117647056,
+        "real_precision": 0.5487804878048781,
+        "real_recall": 0.9,
+        "real_f1": 0.6818181818181818,
+        "confusion_matrix": [
+            [
+                13,
+                37
+            ],
+            [
+                5,
+                45
+            ]
+        ]
+    },
+    {
+        "model_name": "EfficientNet-B4 Model 4",
+        "architecture": "efficientnet_b4",
+        "checkpoint": "FINAL_MODEL3_efficientnet_b4_BEST.pth",
+        "training_sequence": "FaceForensics++ \u2192 Custom Video Frames \u2192 HAV",
+        "accuracy": 0.62,
+        "macro_precision": 0.6207729468599035,
+        "macro_recall": 0.62,
+        "macro_f1": 0.6193910256410255,
+        "fake_precision": 0.6304347826086957,
+        "fake_recall": 0.58,
+        "fake_f1": 0.6041666666666666,
+        "real_precision": 0.6111111111111112,
+        "real_recall": 0.66,
+        "real_f1": 0.6346153846153846,
+        "confusion_matrix": [
+            [
+                29,
+                21
+            ],
+            [
+                17,
+                33
+            ]
+        ]
+    }
+]

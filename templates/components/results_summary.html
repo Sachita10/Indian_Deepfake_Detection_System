@@ -1,0 +1,115 @@
+{% if prediction_upper %}
+<div class="results-area">
+    <section class="card prediction-card">
+        <div class="prediction-banner verdict-{{ result_class | default('unknown') }}">
+            <div class="verdict-main">
+                <div class="verdict-icon">
+                    {% if result_class == 'real' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    {% elif result_class == 'fake' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="verdict-label">Final Classification</div>
+                    <div class="verdict-value">{{ prediction_upper }}</div>
+                </div>
+            </div>
+            
+            <div class="verdict-confidence">
+                <div class="confidence-number">{{ "%.2f"|format(confidence|default(0)|float) }}%</div>
+                <div class="confidence-label">Confidence Score</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <div class="metric-label">Prediction</div>
+                <div class="metric-value text-{{ result_class | default('unknown') }}">{{ prediction_upper }}</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label">Confidence</div>
+                <div class="metric-value">{{ "%.2f"|format(confidence|default(0)|float) }}%</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label">Dataset</div>
+                <div class="metric-value">{{ trained_dataset|default('Indian Dataset + HAV Dataset') }}</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label">Explainability</div>
+                <div class="metric-value">{{ explainability_method|default('Grad-CAM + Forensic Report') }}</div>
+            </div>
+        </div>
+
+        {% if confidence|default(0)|float < 70 %}
+        <div class="uncertainty-alert mt-md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div>
+                <strong>Low Confidence Warning:</strong> The model confidence is below 70%. This result should be interpreted with caution and corroborated with other forensic methods.
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <span class="section-kicker">Result Overview</span>
+            <h2 class="card-title">Executive Summary</h2>
+        </div>
+        
+        <div class="summary-content">
+            <div class="summary-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Classification</span>
+                    <span class="meta-value">{{ prediction_upper }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Confidence</span>
+                    <span class="meta-value">{{ "%.2f"|format(confidence|default(0)|float) }}%</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Input Type</span>
+                    <span class="meta-value">{{ resolved_input_type }}</span>
+                </div>
+                {% if architecture_display_name %}
+                <div class="meta-item">
+                    <span class="meta-label">Architecture Used</span>
+                    <span class="meta-value">{{ architecture_display_name }}</span>
+                </div>
+                {% endif %}
+                {% if selected_model_display_name %}
+                <div class="meta-item">
+                    <span class="meta-label">Selected Model</span>
+                    <span class="meta-value">{{ selected_model_display_name }}</span>
+                </div>
+                {% endif %}
+                {% if training_sequence %}
+                <div class="meta-item">
+                    <span class="meta-label">Training Sequence</span>
+                    <span class="meta-value" style="font-size: 0.78rem;">{{ training_sequence }}</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="key-finding">
+                <div class="key-finding-title">Key Finding</div>
+                {% if region_scores %}
+                    {% set top_region_item = region_scores.items()|list|first %}
+                    {% if top_region_item %}
+                    <p>
+                        The uploaded {{ resolved_input_type|lower }} was classified as <strong>{{ prediction_upper }}</strong> with <strong>{{ "%.2f"|format(confidence|default(0)|float) }}%</strong> confidence.
+                        The strongest Grad-CAM attention was observed in the <strong>{{ top_region_item[0]|replace("_", " ")|title }}</strong> region, contributing approximately <strong>{{ "%.2f"|format(top_region_item[1].percentage|default(0)|float) }}%</strong> of the measured regional attention.
+                    </p>
+                    {% endif %}
+                {% else %}
+                    <p>
+                        The uploaded {{ resolved_input_type|lower }} was classified as <strong>{{ prediction_upper }}</strong> with <strong>{{ "%.2f"|format(confidence|default(0)|float) }}%</strong> confidence using the proposed fine-tuned model.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endif %}

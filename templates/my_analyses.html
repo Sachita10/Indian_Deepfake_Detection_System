@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="analyses-container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">My Analysis History</h1>
+            <p class="page-subtitle">Secure, user-isolated record of your uploaded media authentication evaluations.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('home') }}" class="btn-primary-compact">
+                <span>New Analysis</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </a>
+        </div>
+    </div>
+
+    {% if not analyses %}
+    <div class="empty-state-card">
+        <div class="empty-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+        </div>
+        <h3>No analyses completed yet</h3>
+        <p>Upload an image or video on the home Analyzer page to perform media authentication.</p>
+        <a href="{{ url_for('home') }}" class="btn-primary-compact mt-md">Start Analysis</a>
+    </div>
+    {% else %}
+    <div class="analyses-grid">
+        {% for analysis in analyses %}
+        <div class="analysis-history-card card">
+            <div class="analysis-card-header">
+                <div class="analysis-file-info">
+                    <span class="media-type-pill pill-{{ analysis.input_type|lower }}">{{ analysis.input_type }}</span>
+                    <span class="analysis-filename" title="{{ analysis.filename }}">{{ analysis.filename }}</span>
+                </div>
+                <div class="analysis-date">{{ analysis.created_at }}</div>
+            </div>
+
+            <div class="analysis-card-body">
+                <div class="history-verdict">
+                    <span class="history-label">Prediction:</span>
+                    <span class="pill pill-{{ analysis.prediction|lower }}">{{ analysis.prediction }}</span>
+                </div>
+                <div class="history-confidence">
+                    <span class="history-label">Confidence:</span>
+                    <span class="history-value">{{ "%.2f"|format(analysis.confidence|float) }}%</span>
+                </div>
+                <div class="history-meta-row">
+                    <span class="history-label">Dataset:</span>
+                    <span class="history-text">{{ analysis.dataset_name }}</span>
+                </div>
+                <div class="history-meta-row">
+                    <span class="history-label">Explainability:</span>
+                    <span class="history-text">{{ analysis.explainability }}</span>
+                </div>
+            </div>
+
+            <div class="analysis-card-actions">
+                <a href="{{ url_for('view_analysis', analysis_id=analysis['id']) }}" class="btn-secondary-compact">
+                    <span>View Result</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                {% if analysis.report_filename %}
+                <a href="{{ url_for('download_report', filename=analysis.report_filename) }}" class="btn-report-compact">
+                    <span>PDF Report</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

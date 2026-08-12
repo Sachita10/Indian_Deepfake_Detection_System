@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Hero Banner -->
+    <div class="page-header-banner">
+        <div class="page-header-content">
+            <div class="page-logo-container">
+                <img src="{{ url_for('static', filename='images/indian_deepfake_logo.png') }}" alt="Indian Deepfake Detection System logo" class="page-logo">
+            </div>
+            <div class="page-header-text">
+                <h1 class="page-title">About the Indian Deepfake Detection System</h1>
+                <p class="page-subtitle">AI-Powered Media Authenticity Verification for Next-Generation Digital Forensics</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. System Overview -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 01</span>
+            <h2>System Overview</h2>
+        </div>
+        <p class="section-lead">
+            The <strong>Indian Deepfake Detection System</strong> is an AI-powered tool that checks whether an image or video is real or has been digitally manipulated (a "deepfake").
+        </p>
+        <p>
+            You can upload a photo or a video, and the system will tell you whether it appears to be <strong>Real</strong> or <strong>Fake</strong>. Deepfakes are media files where a person's face has been replaced or altered using artificial intelligence. They can look very realistic and are hard to spot with the naked eye. This system uses deep-learning models (computer programs trained to recognise patterns) to detect these manipulations. The result is meant to support decision-making — it is not a final legal conclusion.
+        </p>
+    </section>
+
+    <!-- 2. Models Used -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 02</span>
+            <h2>Models Used</h2>
+        </div>
+        <p class="section-lead">
+            The system uses two different AI models depending on whether you upload an image or a video.
+        </p>
+        <div class="model-overview-grid">
+            <div class="model-info-card">
+                <h3>EfficientNet-B4 (Image Analysis)</h3>
+                <p>
+                    <strong>EfficientNet-B4</strong> is a deep-learning model used to examine small details in images. It analyses the photo at a resolution of <strong>380 × 380 pixels</strong>, which allows it to pick up on tiny visual clues — such as unnatural skin textures, blurry edges, or colour mismatches — that are signs of manipulation.
+                </p>
+            </div>
+            <div class="model-info-card">
+                <h3>Xception (Video Frame Analysis)</h3>
+                <p>
+                    <strong>Xception</strong> is a deep-learning model used to analyse frames extracted from videos. The system pulls individual frames from your video and runs each one through Xception at a resolution of <strong>299 × 299 pixels</strong>. It is designed to find inconsistencies in facial features across frames that suggest the video has been altered.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Explainability Components -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 03</span>
+            <h2>Explainability Components</h2>
+        </div>
+        <p class="section-lead">
+            The system does not just give you a yes or no answer — it also shows you <em>why</em> it reached that conclusion, using several visual and textual tools.
+        </p>
+        <div class="explainability-grid">
+            <div class="explainability-item">
+                <div class="item-icon">🔍</div>
+                <h4>Grad-CAM Visualizations</h4>
+                <p>Grad-CAM (short for Gradient-weighted Class Activation Mapping) creates a heatmap that shows which facial areas had the strongest effect on the model's prediction. Warmer colours (red, orange) highlight the regions the model focused on most.</p>
+            </div>
+            <div class="explainability-item">
+                <div class="item-icon">📐</div>
+                <h4>MediaPipe Face Mesh</h4>
+                <p>Before analysis, the system maps 468 points on the face to accurately locate and crop the facial area. This helps the model focus only on the face rather than the background.</p>
+            </div>
+            <div class="explainability-item">
+                <div class="item-icon">👁️</div>
+                <h4>Facial-Region Analysis</h4>
+                <p>The face is divided into regions — eyes, nose, mouth, cheeks, and boundary — and each region is scored separately. This helps identify exactly where in the face the manipulation is most likely to have occurred.</p>
+            </div>
+            <div class="explainability-item">
+                <div class="item-icon">📝</div>
+                <h4>Rule-Based Forensic Interpretation</h4>
+                <p>The system combines all the scores and produces a written explanation of what the model found. This makes it easier to understand the result without needing a technical background.</p>
+            </div>
+            <div class="explainability-item">
+                <div class="item-icon">📄</div>
+                <h4>PDF Forensic Reports</h4>
+                <p>You can download a full PDF report for each analysis. The report includes the prediction result, confidence scores, Grad-CAM images, region scores, and a detailed forensic explanation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Datasets -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 04</span>
+            <h2>Datasets &amp; Training Robustness</h2>
+        </div>
+        <p class="section-lead">
+            AI models can sometimes perform poorly on faces from groups that were not well-represented in their training data. To reduce this, our models were trained on a mix of datasets that include Indian faces and local contexts.
+        </p>
+        <ul class="styled-list">
+            <li>
+                <strong>FaceForensics++ (Baseline):</strong> A widely used research dataset containing several types of face-swap and face-reenactment deepfakes at different compression levels.
+            </li>
+            <li>
+                <strong>Custom Indian Dataset:</strong> A collection of images featuring Indian faces with a range of skin tones, lighting conditions, and cultural settings — helping the model perform more fairly across Indian demographics.
+            </li>
+            <li>
+                <strong>Hindi Audio-Video (HAV) Dataset:</strong> Video recordings from Indian broadcast and news media, including both real and AI-generated facial performances.
+            </li>
+            <li>
+                <strong>Compression Robustness:</strong> The models were also trained on media that has been compressed or re-encoded (as often happens on social media), making them more resilient to real-world image and video quality loss.
+            </li>
+        </ul>
+    </section>
+
+    <!-- 5. Application Capabilities -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 05</span>
+            <h2>Application Capabilities</h2>
+        </div>
+        <ul class="capabilities-list">
+            <li><strong>Images and Videos:</strong> Upload still images (JPEG, PNG, WEBP, BMP) or videos (MP4, AVI, MOV, MKV) for analysis.</li>
+            <li><strong>Baseline vs. Proposed Comparison:</strong> Each analysis runs two models — a standard baseline model and our fine-tuned proposed model — and shows you both results side by side.</li>
+            <li><strong>Frame-by-Frame Video Breakdown:</strong> For videos, the system analyses multiple frames individually and shows you how consistent the results are across the video.</li>
+            <li><strong>Private User Accounts:</strong> Each user's uploaded files, Grad-CAM images, and PDF reports are stored privately and cannot be accessed by other users.</li>
+            <li><strong>Downloadable PDF Reports:</strong> Save and share a full forensic report for any analysis you run.</li>
+        </ul>
+    </section>
+
+    <!-- 6. Limitations -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 06</span>
+            <h2>System Limitations</h2>
+        </div>
+        <p>
+            This system performs well across many types of deepfakes, but there are situations where the result may be less reliable:
+        </p>
+        <div class="limitations-grid">
+            <div class="limitation-item">
+                <strong>Heavy Compression:</strong> If a video or image has been very heavily compressed (for example, after repeated sharing on messaging apps), the small visual clues the model looks for may be lost.
+            </div>
+            <div class="limitation-item">
+                <strong>Covered or Angled Faces:</strong> If the face is partly covered by a mask, strong shadow, or is turned more than 45 degrees to the side, the system may struggle to detect manipulation accurately.
+            </div>
+            <div class="limitation-item">
+                <strong>High-Quality Manual Editing:</strong> Deepfakes created by hand using professional video editing software, rather than automated AI tools, may not show the same digital patterns the model was trained to find.
+            </div>
+            <div class="limitation-item">
+                <strong>Decision Support Only:</strong> The system gives a probability score, not a definitive verdict. Results should always be reviewed by a human expert before being used in any official or legal context.
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Privacy -->
+    <section class="about-section card">
+        <div class="section-header">
+            <span class="section-badge badge-primary">Section 07</span>
+            <h2>Privacy &amp; Data Isolation</h2>
+        </div>
+        <p>
+            Each analysis session is given a unique identifier. Your uploaded images or videos, Grad-CAM heatmaps, and PDF reports are linked only to your account. No other user can view or access your files. Data is kept private from the moment you upload until the analysis is complete.
+        </p>
+    </section>
+
+    <!-- Disclaimer Box -->
+    <div class="disclaimer-banner card">
+        <div class="disclaimer-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+        <div class="disclaimer-text">
+            <h3>Important Forensic Disclaimer</h3>
+            <p>
+                The Indian Deepfake Detection System is an AI-based decision-support tool. Its predictions are based on statistical patterns learned from training data and are not guaranteed to be correct in every case. Results should not be used as the sole or definitive proof in any legal or criminal proceeding without independent expert review.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

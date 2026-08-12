@@ -1,0 +1,25 @@
+{% if forensic_reason %}
+<section class="card">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <span class="section-kicker">Interpretation</span>
+            <h2 class="card-title">Detailed Forensic Explanation</h2>
+            <p class="card-description">
+                This explanation is generated using deterministic rule-based logic from the model prediction, 
+                confidence values, Grad-CAM attention, and measured facial-region statistics.
+            </p>
+        </div>
+        <button type="button" class="expand-btn" data-target="forensicDetails" aria-expanded="false" style="padding: 0.5rem 1rem; border-radius: 4px; border: 1px solid var(--surface-border); background: var(--surface-hover); color: var(--text-primary); cursor: pointer;">
+            <span class="btn-text">View Details</span>
+        </button>
+    </div>
+    
+    <div id="forensicDetails" class="forensic-content expandable-content" style="display: none; margin-top: 1.5rem;">
+        {{ forensic_reason | safe }}
+    </div>
+</section>
+
+<style>
+#forensicDetails.expanded { display: block !important; }
+</style>
+{% endif %}

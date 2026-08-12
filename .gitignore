@@ -1,0 +1,145 @@
+# ==============================================================================
+# Indian Deepfake Detection System - Production .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Byte-compiled / Python Cache
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ------------------------------------------------------------------------------
+# Virtual Environments
+# ------------------------------------------------------------------------------
+venv/
+venv.*/
+env/
+env.*/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.venv.*/
+
+# ------------------------------------------------------------------------------
+# PyTorch / Machine Learning Artifacts & Heavy Model Weights
+# ------------------------------------------------------------------------------
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.h5
+*.pb
+*.tflite
+*.safetensors
+*.bin
+
+# Preserve directory structure but ignore downloaded weight binaries in model/
+model/*.pth
+model/*.pt
+model/*.ckpt
+model/*.onnx
+!model/README.md
+
+# ------------------------------------------------------------------------------
+# Dataset & Test Media Files
+# ------------------------------------------------------------------------------
+# Large raw datasets should be downloaded separately via data/README.md instructions
+data/*
+!data/README.md
+
+# ------------------------------------------------------------------------------
+# Dynamic User Uploads, Reports & Temporary Runtime Cache
+# ------------------------------------------------------------------------------
+static/uploads/*
+!static/uploads/.gitkeep
+static/reports/*
+!static/reports/.gitkeep
+temp_frame.jpg
+*.tmp
+temp/
+tmp/
+cache/
+
+# ------------------------------------------------------------------------------
+# Evaluation Results & Predictions Cache
+# ------------------------------------------------------------------------------
+# Local evaluation outputs (uncomment if you wish to exclude raw CSV logs)
+# evaluation_results/*.csv
+# evaluation_results/*.json
+
+# ------------------------------------------------------------------------------
+# Database & Instance Files
+# ------------------------------------------------------------------------------
+instance/
+*.sqlite3
+*.db
+*.sqlite
+*.db-journal
+
+# ------------------------------------------------------------------------------
+# Environment Secrets & Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+
+# ------------------------------------------------------------------------------
+# Operating System & File System Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# ------------------------------------------------------------------------------
+# IDEs, Editors & Tool Configuration
+# ------------------------------------------------------------------------------
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------------------
+# Jupyter Notebooks & Testing Cache
+# ------------------------------------------------------------------------------
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+.pytest_cache/
+.coverage
+htmlcov/
+.nox/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
